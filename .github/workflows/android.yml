@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -14,24 +15,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: تحميل المشروع
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: تثبيت Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: إعداد Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: بناء APK
-        run: gradle assembleDebug --stacktrace
+      - name: Build APK
+        run: gradle assembleDebug --stacktrace --no-daemon
 
-      - name: حفظ APK للتنزيل
+      - name: Upload APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
